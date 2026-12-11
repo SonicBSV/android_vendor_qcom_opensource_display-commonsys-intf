@@ -74,7 +74,9 @@
 
 #define ROUND_UP_PAGESIZE(x) roundUpToPageSize(x)
 inline size_t roundUpToPageSize(size_t x) {
-  return (x + (getpagesize() - 1)) & ~(getpagesize() - 1);
+  const size_t page_size = static_cast<size_t>(getpagesize());
+  const size_t page_mask = page_size - static_cast<size_t>(1);
+  return (x + page_mask) & ~page_mask;
 }
 
 /* Legacy gralloc1 definitions */
